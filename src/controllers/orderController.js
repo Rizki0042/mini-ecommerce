@@ -80,7 +80,7 @@ async function getMyOrders(req, res) {
 
 async function getOrderById(req, res) {
     const id = Number(req.params.id);
-    if (!Number.isInteger(id)) {
+    if (!Number.isInteger(id) || id < 1) {
         return res.status(400).json({
             message: "ID tidak valid"
         });

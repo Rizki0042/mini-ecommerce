@@ -60,7 +60,7 @@ const updateProduct = asyncHandler(async (req, res) => {
         'UPDATE products SET name = $1, description = $2, price = $3, stock = $4 WHERE id = $5 RETURNING *',
         [name, description ?? null, price, stock, id]
     );
-    if (result.rows === 0) {
+    if (result.rowCount === 0) {
         throw new AppError(404, 'Produk tidak ditemukan')
     }
     res.json(result.rows[0]);
@@ -70,7 +70,7 @@ const deleteProduct = asyncHandler(async (req, res) => {
     const id = parseId(req.params.id);
     const result = await pool.query('DELETE FROM products WHERE id = $1 RETURNING id', [id]);
     if (result.rowCount === 0) {
-        throw new Error(404, 'Produk tidak ditemukan')
+        throw new AppError(404, 'Produk tidak ditemukan')
     };
     res.json({
         message: "Produk berhasil dihapus"

@@ -81,8 +81,9 @@ async function updateCartItem(req, res) {
 
   if (
     !Number.isInteger(productId) ||
+    productId < 1 ||
     !Number.isInteger(quantity) ||
-    quantity <= 1
+    quantity < 1
   ) {
     return res.status(400).json({
       message: "Quantity harus bilangan bulat minimal 1",
@@ -122,7 +123,7 @@ async function updateCartItem(req, res) {
 }
 async function removeFromCart(req, res) {
   const productId = Number(req.params.productId);
-  if (!Number.isInteger(productId)) {
+  if (!Number.isInteger(productId) || productId < 1) {
     return res.status(400).json({
       message: "ID produk tidak valid",
     });

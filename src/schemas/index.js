@@ -24,7 +24,7 @@ const cartAddSchema = z.object({
 });
 
 const cartUpdateSchema = z.object({
-    quantity: z.number().int().positive,
+    quantity: z.number().int().positive(),
 });
 
 module.exports = {
